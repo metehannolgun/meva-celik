@@ -17,19 +17,26 @@ export function Hero() {
           sizes="(max-aspect-ratio: 4/3) 134svh, 100vw"
           className="object-cover"
         />
-        {/* Dimension lines drawn once on load: length along the roof edge, height at the corner. */}
+        {/*
+          Dimension lines drawn once on load. All coordinates are measured on hero.jpg (1600x1200):
+            roof edge  A (143, 352) -> B (737, 131)   (top rail, front-left face)
+            corner col top (737, 131), ground at its base ~ (733, 742) (base is hidden behind the panel stack)
+          Length: dimension line parallel to AB, 46 units outside it, with witness lines and 45deg ticks.
+          Height: vertical dimension line 78 units right of the front corner column.
+          Re-measure these if hero.jpg is replaced.
+        */}
         <svg className="hero-dims" viewBox="0 0 1600 1200" aria-hidden="true">
-          <g transform="translate(-10 -34)">
-            <path className="line" pathLength="1" d="M145 350 L735 140" />
-            <path className="line" pathLength="1" d="M135 322 L155 378 M725 112 L745 168" />
-            <text transform="translate(452 225) rotate(-19.6)" textAnchor="middle">
-              {HERO.dimensions.length}
-            </text>
-          </g>
-          {/* Height: vertical dimension line beside the front corner column, from the ground to the roof edge. */}
-          <path className="line late" pathLength="1" d="M745 136 H845 M745 742 H845 M820 136 V742" />
-          <path className="line late" pathLength="1" d="M808 154 L832 118 M808 760 L832 724" />
-          <text x="850" y="452">
+          <path className="line" pathLength="1" d="M127 308.9 L721 87.9" />
+          <path className="line" pathLength="1" d="M140.2 344.5 L123.5 299.5 M734.2 123.5 L717.5 78.5" />
+          <path className="line" pathLength="1" d="M122.4 318.9 L131.5 298.9 M716.4 97.9 L725.5 77.9" />
+          <text transform="translate(419 185) rotate(-20.4)" textAnchor="middle">
+            {HERO.dimensions.length}
+          </text>
+
+          <path className="line late" pathLength="1" d="M815 131 V742" />
+          <path className="line late" pathLength="1" d="M749 131 H827 M741 742 H827" />
+          <path className="line late" pathLength="1" d="M807.2 138.8 L822.8 123.2 M807.2 749.8 L822.8 734.2" />
+          <text x="832" y="447">
             {HERO.dimensions.height}
           </text>
         </svg>
