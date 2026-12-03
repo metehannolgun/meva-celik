@@ -1,11 +1,11 @@
 // Illustration of a portal steel frame with dimension marks.
 // PLACEHOLDER: replace with the company's real drawing when available.
-export function FrameDrawing() {
+export function FrameDrawing({ label }: { label: string }) {
   return (
     <svg
       viewBox="0 0 400 300"
       role="img"
-      aria-label="Ölçü çizgili çelik portal çerçeve çizimi (örnek illüstrasyon)"
+      aria-label={label}
       className="size-full text-steel"
     >
       <g

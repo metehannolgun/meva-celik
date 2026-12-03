@@ -1,3 +1,5 @@
+import type { ReferenceId } from "@/i18n/types";
+
 export type StructureType =
   | "fabrika"
   | "depo"
@@ -6,11 +8,9 @@ export type StructureType =
   | "vinc"
   | "diger";
 
-// A completed work. Every field except `title` is optional: only supplied facts are shown.
+// A completed work. Only figures live here; wording comes from the dictionaries.
 export interface Reference {
-  title: string;
-  place?: string;
-  note?: string;
+  id: ReferenceId;
   year?: number;
   areaM2?: number;
   steelTons?: number;
@@ -24,6 +24,5 @@ export interface Company {
   email: string;
   address: string;
   mapsUrl: string;
-  hours: string;
   isPlaceholder: boolean;
 }

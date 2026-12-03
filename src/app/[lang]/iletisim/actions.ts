@@ -1,8 +1,10 @@
 "use server";
 
 import { z } from "zod";
+import { defaultLocale, hasLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 import { EmailNotConfiguredError, sendQuoteEmail } from "@/lib/email";
-import { quoteSchema } from "@/lib/quote-schema";
+import { createQuoteSchema } from "@/lib/quote-schema";
 
 export type QuoteFormState =
   | { status: "idle" }
@@ -31,32 +33,33 @@ export async function submitQuote(
     return { status: "success" };
   }
 
+  // The language comes from the client, so only accept known values.
+  const lang = String(formData.get("lang") ?? "");
+  const locale = hasLocale(lang) ? lang : defaultLocale;
+  const t = (await getDictionary(locale)).form;
+
   const raw = Object.fromEntries(
     ["name", "phone", "email", "structureType", "area", "location", "message", "kvkk"].map((key) => [
       key,
       String(formData.get(key) ?? ""),
     ]),
   );
-  const parsed = quoteSchema.safeParse(raw);
+  const parsed = createQuoteSchema(t.errors).safeParse(raw);
 
   if (!parsed.success) {
     return {
       status: "error",
-      message: "Lütfen işaretli alanları kontrol edin.",
+      message: t.fix,
       fieldErrors: z.flattenError(parsed.error).fieldErrors,
       values: raw,
     };
   }
 
   try {
-    await sendQuoteEmail(parsed.data);
+    await sendQuoteEmail(parsed.data, locale);
   } catch (error) {
     console.error("Quote email failed", error instanceof EmailNotConfiguredError ? error.message : error);
-    return {
-      status: "error",
-      message: "Talebiniz şu anda gönderilemedi. Lütfen biraz sonra tekrar deneyin veya bizi arayın.",
-      values: raw,
-    };
+    return { status: "error", message: t.sendFail, values: raw };
   }
 
   return { status: "success" };

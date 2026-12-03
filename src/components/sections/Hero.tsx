@@ -1,17 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HERO } from "@/content/home";
+import { localePath, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/types";
 
-export function Hero() {
+export function Hero({ locale, t }: { locale: Locale; t: Dictionary["hero"] }) {
   return (
     <section
-      aria-label="Giriş"
+      aria-label="Meva Çelik"
       className="on-dark relative h-svh min-h-[640px] overflow-hidden bg-steel text-white"
     >
       <div className="hero-scene">
         <Image
           src="/images/hero.jpg"
-          alt="Montajı süren üç katlı çelik yapı iskeleti, kırmızı çapraz bağlantılarla"
+          alt={t.imageAlt}
           fill
           priority
           sizes="(max-aspect-ratio: 4/3) 134svh, 100vw"
@@ -29,7 +30,7 @@ export function Hero() {
           <path className="line" pathLength="1" d="M142 352 L121.7 297.7 M735 131 L714.7 76.7" />
           <path className="line" pathLength="1" d="M121.4 318.9 L130.5 298.9 M714.4 97.9 L723.5 77.9" />
           <text transform="translate(417.5 185.3) rotate(-20.4)" textAnchor="middle">
-            {HERO.dimensions.length}
+            {t.lengthLabel}
           </text>
         </svg>
       </div>
@@ -42,22 +43,22 @@ export function Hero() {
 
       <div className="absolute inset-x-0 bottom-0 mx-auto grid max-w-7xl items-end gap-5 px-5 pb-24 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:gap-12 md:pb-[clamp(40px,7vh,72px)]">
         <h1 className="text-[clamp(2.125rem,12.5vw,3rem)] leading-[1.02] font-[850] [font-stretch:66%] md:text-[clamp(40px,5.2vw,76px)] md:leading-[0.95]">
-          {HERO.title}
+          {t.title}
         </h1>
         <div>
-          <p className="max-w-[28em] text-base text-white/90 md:text-lg">{HERO.text}</p>
+          <p className="max-w-[28em] text-base text-white/90 md:text-lg">{t.text}</p>
           <div className="mt-5 flex flex-wrap gap-2.5 md:mt-6">
             <Link
               href="#teklif"
               className="rounded-full bg-primer px-6 py-3.5 font-semibold text-white transition-colors hover:bg-primer-dark"
             >
-              {HERO.primaryCta}
+              {t.primaryCta}
             </Link>
             <Link
-              href={HERO.secondaryCta.href}
+              href={localePath(locale, "/referanslar")}
               className="hidden rounded-full bg-white/15 px-6 py-3.5 font-semibold text-white ring-1 ring-white/45 transition-colors ring-inset hover:bg-white/25 md:inline-block"
             >
-              {HERO.secondaryCta.label}
+              {t.secondaryCta}
             </Link>
           </div>
         </div>

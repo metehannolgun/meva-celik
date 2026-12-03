@@ -7,7 +7,7 @@ Corporate website for Meva Çelik (steel company). Goal: present the company, it
 Scope and content details: see `PROJECT_BRIEF.md` (to be written together in the first session).
 
 ## Project specifics
-- UI language: Turkish (structure content so an English version can be added later, but don't build i18n until asked).
+- Languages: Turkish (default, no URL prefix), English (`/en`) and Arabic (`/ar`, RTL). Built without an i18n library: `src/proxy.ts` routes locales, all copy lives in typed dictionaries in `src/i18n/dictionaries/` (`tr.ts` is the source; `en`/`ar` must satisfy `Dictionary`, so a missing key fails the build). Use logical Tailwind classes (`ms-`, `ps-`, `start-`, `text-start`) instead of left/right, and wrap phone numbers/emails with `dir="ltr"`. Page slugs stay Turkish in every language. The Arabic wording needs a native review before launch.
 - SEO matters: metadata per page, Open Graph, sitemap, robots, structured data (Organization/LocalBusiness).
 - Prefer static rendering; content in typed local files until a CMS/admin is requested.
 - Contact/quote form: server-side validation + spam protection; Supabase only if submissions must be stored.
