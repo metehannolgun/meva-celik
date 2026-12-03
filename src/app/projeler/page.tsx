@@ -19,10 +19,10 @@ export default function ProjelerPage() {
       <section className="mx-auto max-w-7xl px-5 py-16 md:py-24">
         <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
-            <li key={p.slug}>
+            <li key={p.slug} className="flex">
               <Link
                 href={`/projeler/${p.slug}`}
-                className="group block overflow-hidden rounded-media border border-hairline transition-colors hover:border-steel"
+                className="group flex w-full flex-col overflow-hidden rounded-media border border-hairline transition-colors hover:border-steel"
               >
                 <div className="relative">
                   <Image
@@ -39,7 +39,7 @@ export default function ProjelerPage() {
                     </span>
                   )}
                 </div>
-                <div className="p-6">
+                <div className="flex flex-1 flex-col p-6">
                   <h2 className="text-xl font-semibold group-hover:text-primer">{p.title}</h2>
                   <p className="mt-1 text-muted">
                     {p.district}, {p.city} · {STRUCTURE_LABELS[p.type]}

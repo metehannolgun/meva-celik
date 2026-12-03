@@ -53,23 +53,6 @@ export const projects: Project[] = [
     featured: true,
     isPlaceholder: true,
   },
-  {
-    slug: "lojistik-deposu-gebze",
-    title: "Lojistik deposu",
-    city: "Kocaeli",
-    district: "Gebze",
-    type: "depo",
-    year: 2024,
-    summary: "Lojistik deposu çelik konstrüksiyonu.",
-    images: [
-      {
-        src: "/images/projects/atolye-imalat.jpg",
-        alt: "Atölyede imalatı süren depo kolonları ve kirişleri",
-      },
-    ],
-    featured: false,
-    isPlaceholder: true,
-  },
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {

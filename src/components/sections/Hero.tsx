@@ -26,9 +26,10 @@ export function Hero() {
               {HERO.dimensions.length}
             </text>
           </g>
-          <path className="line late" pathLength="1" d="M745 140 H900" />
-          <path className="mark" d="M860 140 l-12 -18 h24z" />
-          <text x="880" y="116">
+          {/* Height: vertical dimension line beside the front corner column, from the ground to the roof edge. */}
+          <path className="line late" pathLength="1" d="M745 136 H845 M745 742 H845 M820 136 V742" />
+          <path className="line late" pathLength="1" d="M808 154 L832 118 M808 760 L832 724" />
+          <text x="850" y="452">
             {HERO.dimensions.height}
           </text>
         </svg>
