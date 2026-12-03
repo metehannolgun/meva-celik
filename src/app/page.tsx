@@ -16,7 +16,7 @@ export default function Home() {
             Projenizi konuşalım
           </h2>
           <p className="mt-4 max-w-xl text-galvanized">
-            Yapı türünü ve konumu yazmanız yeterli. Teklif için size dönelim.
+            Çelik yapı ya da vinç kiralama için yapı türünü ve konumu yazmanız yeterli. Teklif için size dönelim.
           </p>
           <Link
             href={QUOTE_CTA.href}

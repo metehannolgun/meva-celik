@@ -31,7 +31,7 @@ export async function sendQuoteEmail(input: QuoteInput) {
     `Ad Soyad: ${input.name}`,
     `Telefon: ${input.phone}`,
     `E-posta: ${input.email || "-"}`,
-    `Yapı türü: ${STRUCTURE_LABELS[input.structureType]}`,
+    `Yapı / hizmet türü: ${STRUCTURE_LABELS[input.structureType]}`,
     `Konum: ${input.location || "-"}`,
     "",
     input.message || "(mesaj yok)",

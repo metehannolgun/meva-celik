@@ -30,7 +30,16 @@ export const STRUCTURE_LABELS: Record<StructureType, string> = {
   depo: "Depo / lojistik yapısı",
   "cok-katli": "Çok katlı çelik yapı",
   "celik-cati": "Çelik çatı",
+  vinc: "Vinç kiralama",
   diger: "Diğer",
 };
 
 export const STRUCTURE_KEYS = Object.keys(STRUCTURE_LABELS) as [StructureType, ...StructureType[]];
+
+export const CRANE_RENTAL = {
+  name: "Vinç kiralama",
+  text: "Kendi montaj işlerimizde kullandığımız vinçle, başkalarının işlerine de kiralama hizmeti veriyoruz. Yük, yükseklik ve çalışma yeri için bizi arayın; işinize uygun olup olmadığını birlikte netleştirelim.",
+  phone: "+905334201798",
+  phoneDisplay: "0 533 420 17 98",
+  // TODO(content): add crane capacity/type, service area and pricing terms once the company provides them.
+} as const;

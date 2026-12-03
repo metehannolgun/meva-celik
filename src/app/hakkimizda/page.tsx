@@ -34,6 +34,12 @@ export default function HakkimizdaPage() {
           <p className="mt-4 text-muted">
             Tasarım, imalat ve montajı birbirinden ayırmadan yürütmek, projenizde tek muhatabınızın olması demektir.
           </p>
+          <p className="mt-4 text-muted">
+            Çelik işlerinin yanında vinç kiralama hizmeti de veriyoruz.{" "}
+            <Link href="/hizmetler#vinc-kiralama" className="underline underline-offset-2 hover:text-primer">
+              Ayrıntılar
+            </Link>
+          </p>
           <Link
             href={QUOTE_CTA.href}
             className="mt-8 inline-block rounded-full bg-primer px-8 py-3.5 font-semibold text-white transition-colors hover:bg-primer-dark"

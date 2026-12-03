@@ -15,7 +15,7 @@ const archivo = Archivo({
 });
 
 const DESCRIPTION =
-  "Kocaeli İzmit’te çelik konstrüksiyon tasarım, imalat ve montaj. Fabrika binaları, depolar, çok katlı çelik yapılar ve çelik çatılar.";
+  "Kocaeli İzmit’te çelik konstrüksiyon tasarım, imalat, montaj ve vinç kiralama. Fabrika binaları, depolar, çok katlı çelik yapılar ve çelik çatılar.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-// Placeholder contact details must never reach structured data.
+// Only confirmed facts: phone/email are real; the street address is still a placeholder, so only the locality is exposed.
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -40,7 +40,8 @@ const organizationJsonLd = {
   url: SITE_URL,
   areaServed: "Marmara",
   address: { "@type": "PostalAddress", addressLocality: "İzmit", addressRegion: "Kocaeli", addressCountry: "TR" },
-  ...(!company.isPlaceholder && { telephone: company.phone, email: company.email }),
+  telephone: company.phone,
+  email: company.email,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

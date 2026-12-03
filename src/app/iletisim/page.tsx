@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { QuoteForm } from "@/components/forms/QuoteForm";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { company } from "@/content/company";
+import { CRANE_RENTAL } from "@/content/services";
 import { whatsappHref } from "@/lib/contact";
 
 export const metadata: Metadata = {
@@ -32,6 +33,12 @@ export default function IletisimPage() {
               <span className="block text-sm text-galvanized">Telefon</span>
               <a href={`tel:${company.phone}`} className="text-lg font-medium hover:text-primer">
                 {company.phoneDisplay}
+              </a>
+            </p>
+            <p>
+              <span className="block text-sm text-galvanized">Vinç kiralama</span>
+              <a href={`tel:${CRANE_RENTAL.phone}`} className="text-lg font-medium hover:text-primer">
+                {CRANE_RENTAL.phoneDisplay}
               </a>
             </p>
             <p>

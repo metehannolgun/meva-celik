@@ -77,7 +77,7 @@ export function QuoteForm() {
       <div className="grid gap-5 md:grid-cols-2">
         <div>
           <label htmlFor="structureType" className="font-medium">
-            Yapı türü
+            Yapı / hizmet türü
           </label>
           <select key={values.structureType ?? "none"} id="structureType" name="structureType" required defaultValue={values.structureType ?? ""} aria-invalid={invalid("structureType")} aria-describedby={err("structureType") ? "type-err" : undefined} className={field}>
             <option value="" disabled>

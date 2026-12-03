@@ -9,7 +9,7 @@ export function Footer() {
         <div>
           <p className="text-2xl font-extrabold [font-stretch:66%]">{SITE_NAME}</p>
           <p className="mt-3 max-w-xs text-galvanized">
-            Çelik konstrüksiyon tasarım, imalat ve montaj. Kocaeli İzmit.
+            Çelik konstrüksiyon tasarım, imalat, montaj ve vinç kiralama. Kocaeli İzmit.
           </p>
         </div>
 

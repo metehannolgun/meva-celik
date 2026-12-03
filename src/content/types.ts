@@ -3,6 +3,7 @@ export type StructureType =
   | "depo"
   | "cok-katli"
   | "celik-cati"
+  | "vinc"
   | "diger";
 
 export interface ProjectImage {
