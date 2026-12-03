@@ -78,9 +78,6 @@ body {
   vector-effect: non-scaling-stroke;
   animation: dim-draw 1.1s cubic-bezier(0.6, 0, 0.2, 1) 0.4s forwards;
 }
-.hero-dims .line.late {
-  animation-delay: 1.1s;
-}
 .hero-dims text {
   fill: #fff;
   stroke: none;
@@ -88,12 +85,6 @@ body {
   font-size: 30px;
   opacity: 0;
   animation: dim-in 0.5s ease-out 1.3s forwards;
-}
-.hero-dims .mark {
-  fill: #fff;
-  stroke: none;
-  opacity: 0;
-  animation: dim-in 0.4s ease-out 1.2s forwards;
 }
 @keyframes dim-draw {
   to {
@@ -110,8 +101,7 @@ body {
     animation: none;
     stroke-dashoffset: 0;
   }
-  .hero-dims text,
-  .hero-dims .mark {
+  .hero-dims text {
     animation: none;
     opacity: 1;
   }

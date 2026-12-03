@@ -6,24 +6,14 @@ export type StructureType =
   | "vinc"
   | "diger";
 
-export interface ProjectImage {
-  src: string;
-  alt: string;
-}
-
-export interface Project {
-  slug: string;
+// A completed work. Every field except `title` is optional: only supplied facts are shown.
+export interface Reference {
   title: string;
-  city: string;
-  district: string;
-  type: StructureType;
-  steelTons?: number;
-  areaM2?: number;
+  place?: string;
+  note?: string;
   year?: number;
-  summary: string;
-  images: ProjectImage[];
-  featured?: boolean;
-  isPlaceholder: boolean;
+  areaM2?: number;
+  steelTons?: number;
 }
 
 export interface Company {

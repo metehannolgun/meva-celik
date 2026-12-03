@@ -2,8 +2,8 @@ import { Facility } from "@/components/sections/Facility";
 import { Hero } from "@/components/sections/Hero";
 import { Intro } from "@/components/sections/Intro";
 import { Process } from "@/components/sections/Process";
-import { ProjectsStrip } from "@/components/sections/ProjectsStrip";
 import { QuoteSection } from "@/components/sections/QuoteSection";
+import { ReferencesSection } from "@/components/sections/ReferencesSection";
 
 export default function Home() {
   return (
@@ -11,8 +11,8 @@ export default function Home() {
       <Hero />
       <Intro />
       <Process />
-      <ProjectsStrip />
       <Facility />
+      <ReferencesSection />
       <QuoteSection />
     </main>
   );

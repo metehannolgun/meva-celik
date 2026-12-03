@@ -2,7 +2,7 @@ export const SITE_NAME = "MEVA ÇELİK";
 
 export const NAV_ITEMS = [
   { label: "Hizmetler", href: "/hizmetler" },
-  { label: "Projeler", href: "/projeler" },
+  { label: "Referanslar", href: "/referanslar" },
   { label: "Hakkımızda", href: "/hakkimizda" },
   { label: "İletişim", href: "/iletisim" },
 ] as const;

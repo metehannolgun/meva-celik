@@ -19,25 +19,17 @@ export function Hero() {
         />
         {/*
           Dimension lines drawn once on load. All coordinates are measured on hero.jpg (1600x1200):
-            roof edge  A (143, 352) -> B (737, 131)   (top rail, front-left face)
-            corner col top (737, 131), ground at its base ~ (733, 742) (base is hidden behind the panel stack)
-          Length: dimension line parallel to AB, 46 units outside it, with witness lines and 45deg ticks.
-          Height: vertical dimension line 78 units right of the front corner column.
+            roof edge  A (142, 352) -> B (735, 131)   (top rail corners, front-left face)
+          Only the length is dimensioned: the extension lines start exactly at the two top corners,
+          the dimension line runs parallel to AB, 46 units outside it, with 45deg ticks.
           Re-measure these if hero.jpg is replaced.
         */}
         <svg className="hero-dims" viewBox="0 0 1600 1200" aria-hidden="true">
-          <path className="line" pathLength="1" d="M127 308.9 L721 87.9" />
-          <path className="line" pathLength="1" d="M140.2 344.5 L123.5 299.5 M734.2 123.5 L717.5 78.5" />
-          <path className="line" pathLength="1" d="M122.4 318.9 L131.5 298.9 M716.4 97.9 L725.5 77.9" />
-          <text transform="translate(419 185) rotate(-20.4)" textAnchor="middle">
+          <path className="line" pathLength="1" d="M125.9 308.9 L718.9 87.9" />
+          <path className="line" pathLength="1" d="M142 352 L121.7 297.7 M735 131 L714.7 76.7" />
+          <path className="line" pathLength="1" d="M121.4 318.9 L130.5 298.9 M714.4 97.9 L723.5 77.9" />
+          <text transform="translate(417.5 185.3) rotate(-20.4)" textAnchor="middle">
             {HERO.dimensions.length}
-          </text>
-
-          <path className="line late" pathLength="1" d="M815 131 V742" />
-          <path className="line late" pathLength="1" d="M749 131 H827 M741 742 H827" />
-          <path className="line late" pathLength="1" d="M807.2 138.8 L822.8 123.2 M807.2 749.8 L822.8 734.2" />
-          <text x="832" y="447">
-            {HERO.dimensions.height}
           </text>
         </svg>
       </div>

@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // The old sample-projects pages were replaced by the references list.
+  async redirects() {
+    return [
+      { source: "/projeler", destination: "/referanslar", permanent: true },
+      { source: "/projeler/:slug", destination: "/referanslar", permanent: true },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

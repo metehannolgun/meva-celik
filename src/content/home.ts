@@ -27,8 +27,8 @@ export const HERO = {
   title: "ÇELİK KONSTRÜKSİYON",
   text: "Fabrika binaları, depolar ve çok katlı çelik yapılar. Tasarım, kendi atölyemizde imalat ve sahada montaj tek ekipten.",
   primaryCta: "Teklif iste",
-  secondaryCta: { label: "Projeleri gör", href: "/projeler" },
-  // Symbolic labels on the drawn dimension lines.
-  // TODO(content): use the real length and height once the company confirms them (no invented numbers).
-  dimensions: { length: "L", height: "H" },
+  secondaryCta: { label: "Referanslarımız", href: "/referanslar" },
+  // Symbolic label on the drawn length dimension.
+  // TODO(content): use the real length once the company confirms it (no invented numbers).
+  dimensions: { length: "L" },
 } as const;
