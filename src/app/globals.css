@@ -171,6 +171,16 @@ body {
       transform-origin: right;
     }
 
+    /* 4. Home statement: every word fades from pale to full ink, in reading order, while it scrolls up. */
+    .wh-host {
+      view-timeline: --wh block;
+    }
+    .wh {
+      animation: wh linear both;
+      animation-timeline: --wh;
+      animation-range: cover calc(6% + var(--p) * 26%) cover calc(14% + var(--p) * 26%);
+    }
+
     /* 3. Workshop photo: wiped in from the start side. */
     .wipe-host {
       view-timeline: --wipe block;
@@ -201,6 +211,14 @@ body {
 @keyframes fd-fade {
   from {
     opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wh {
+  from {
+    opacity: 0.18;
   }
   to {
     opacity: 1;

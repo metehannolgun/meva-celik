@@ -17,3 +17,14 @@ export const references: Reference[] = [
   { id: "kopuzlar", areaM2: 1800, steelTons: 345 },
   { id: "kullar", steelTons: 274 },
 ] satisfies (Reference & { id: ReferenceId })[];
+
+/**
+ * Totals for the home page figures. The list holds the main works only (more were built), so every
+ * figure is a floor shown with a "+": the work count as it is, tons to the hundred, area to the
+ * thousand, both rounded down. They update on their own when the list grows.
+ */
+export const referenceTotals = {
+  works: references.length,
+  tons: Math.floor(references.reduce((sum, r) => sum + (r.steelTons ?? 0), 0) / 100) * 100,
+  area: Math.floor(references.reduce((sum, r) => sum + (r.areaM2 ?? 0), 0) / 1000) * 1000,
+};

@@ -22,6 +22,8 @@ export interface PageMeta {
  * so a missing key fails the build instead of showing up as a blank on the live site.
  * Strings with `{n}` / `{phone}` placeholders are filled with `fill()` from `@/i18n/format`.
  */
+type IntroStat = { format: string; label: string };
+
 export interface Dictionary {
   meta: PageMeta & { siteName: string; ogAlt: string };
   skipLink: string;
@@ -46,7 +48,14 @@ export interface Dictionary {
   footer: { tagline: string; pages: string; contact: string; rights: string; kvkk: string };
 
   hero: { imageAlt: string; title: string; text: string; primaryCta: string; secondaryCta: string; lengthLabel: string };
-  intro: { label: string; text: string; facts: { title: string; text: string }[] };
+  intro: {
+    label: string;
+    text: string;
+    /** Figures totalled from the reference list. `format` has an `{n}` placeholder and ends in "+" because the list holds only the main works. */
+    stats: { works: IntroStat; tons: IntroStat; area: IntroStat };
+    /** Small line under the figures: they come from the main references, there is more. */
+    note: string;
+  };
   process: {
     title: string;
     intro: string;

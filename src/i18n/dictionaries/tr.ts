@@ -45,12 +45,12 @@ export const tr: Dictionary = {
   intro: {
     label: "Kısaca biz",
     text: "Meva Çelik sanayi yapılarının çelik iskeletini çiziyor, İzmit Sanayi Sitesi’ndeki kendi atölyesinde üretiyor ve sahada kuruyor. Projeniz başından sonuna tek bir ekibin sorumluluğunda kalıyor.",
-    facts: [
-      { title: "İzmit’te atölye", text: "İzmit Sanayi Sitesi’nde kendi imalat atölyemiz" },
-      { title: "Tek ekip", text: "Tasarım, imalat ve montaj aynı elde" },
-      { title: "Sahada montaj", text: "Hazır parçalar vinçle yerinde kurulur" },
-      { title: "Vinç kiralama", text: "Çelik işlerinin yanında ayrı hizmet" },
-    ],
+    stats: {
+      works: { format: "{n}+", label: "tamamlanan başlıca iş" },
+      tons: { format: "{n}+ ton", label: "çelik, başlıca işlerimizde" },
+      area: { format: "{n}+ m²", label: "yapı alanı, başlıca işlerimizde" },
+    },
+    note: "Referans listemizdeki başlıca işlerden. Daha fazlası var.",
   },
   process: {
     title: "Tek muhatap, üç aşama",

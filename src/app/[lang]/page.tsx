@@ -23,7 +23,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <main id="main">
       <Hero locale={lang} t={t.hero} />
-      <Intro t={t.intro} />
+      <Intro locale={lang} t={t.intro} />
       <Process t={t.process} />
       <Facility locale={lang} t={t.facility} />
       <ReferencesSection locale={lang} t={t.references} />

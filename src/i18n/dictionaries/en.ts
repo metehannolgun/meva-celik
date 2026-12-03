@@ -45,12 +45,12 @@ export const en: Dictionary = {
   intro: {
     label: "About us in short",
     text: "Meva Çelik designs the steel frames of industrial buildings, fabricates them in its own workshop in the İzmit Industrial Estate and erects them on site. Your project stays with one team from start to finish.",
-    facts: [
-      { title: "Workshop in İzmit", text: "Our own fabrication workshop in the İzmit Industrial Estate" },
-      { title: "One team", text: "Design, fabrication and erection under one roof" },
-      { title: "On-site erection", text: "Finished parts are lifted into place by crane" },
-      { title: "Crane rental", text: "A separate service alongside our steel work" },
-    ],
+    stats: {
+      works: { format: "{n}+", label: "key projects completed" },
+      tons: { format: "{n}+ t", label: "of steel across our key projects" },
+      area: { format: "{n}+ m²", label: "built across our key projects" },
+    },
+    note: "From the key references on our list. There is more.",
   },
   process: {
     title: "One contact, three stages",
