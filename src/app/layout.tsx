@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { MobileBar } from "@/components/layout/MobileBar";
+import { company } from "@/content/company";
+import { SITE_URL } from "@/lib/contact";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -9,15 +14,48 @@ const archivo = Archivo({
   display: "swap",
 });
 
+const DESCRIPTION =
+  "Kocaeli İzmit’te çelik konstrüksiyon tasarım, imalat ve montaj. Fabrika binaları, depolar, çok katlı çelik yapılar ve çelik çatılar.";
+
 export const metadata: Metadata = {
-  title: "Meva Çelik",
-  description: "Çelik konstrüksiyon tasarım, imalat ve montaj.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Meva Çelik | Çelik Konstrüksiyon", template: "%s | Meva Çelik" },
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    siteName: "Meva Çelik",
+    title: "Meva Çelik | Çelik Konstrüksiyon",
+    description: DESCRIPTION,
+    images: [{ url: "/images/hero.jpg", alt: "Meva Çelik çelik konstrüksiyon yapısı" }],
+  },
+  twitter: { card: "summary_large_image" },
+};
+
+// Placeholder contact details must never reach structured data.
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.name,
+  url: SITE_URL,
+  areaServed: "Marmara",
+  address: { "@type": "PostalAddress", addressLocality: "İzmit", addressRegion: "Kocaeli", addressCountry: "TR" },
+  ...(!company.isPlaceholder && { telephone: company.phone, email: company.email }),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="tr" className={`${archivo.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        <Header />
+        {children}
+        <Footer />
+        <MobileBar />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
+        />
+      </body>
     </html>
   );
 }

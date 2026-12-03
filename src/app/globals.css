@@ -8,12 +8,27 @@
   --color-galvanized: #737c86;
   --color-hairline: #d9dde1;
   --color-surface: #f1f2f3;
+  --color-muted: #5f6872;
 
   --radius-media: 20px;
+
+  --animate-panel-in: panel-in 380ms cubic-bezier(0.22, 0.8, 0.3, 1);
+  @keyframes panel-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: none;
+    }
+  }
 }
 
 @theme inline {
   --font-sans: var(--font-archivo);
+}
+
+html {
+  scrollbar-gutter: stable;
 }
 
 body {

@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PageIntro } from "@/components/layout/PageIntro";
+import { QUOTE_CTA } from "@/content/site";
+import { SERVICES_PAGE, STRUCTURE_KEYS, STRUCTURE_LABELS } from "@/content/services";
+
+export const metadata: Metadata = {
+  title: "Hizmetler",
+  description:
+    "Çelik konstrüksiyon tasarım, kendi atölyemizde imalat ve sahada montaj. Fabrika, depo, çok katlı yapı ve çelik çatı projeleri.",
+  alternates: { canonical: "/hizmetler" },
+};
+
+export default function HizmetlerPage() {
+  return (
+    <main>
+      <PageIntro title={SERVICES_PAGE.title} text={SERVICES_PAGE.intro} />
+
+      <section className="mx-auto max-w-7xl px-5 py-16 md:py-24">
+        <ol className="grid gap-6 md:grid-cols-3">
+          {SERVICES_PAGE.services.map((service, i) => (
+            <li key={service.name} className="rounded-media border border-hairline p-7">
+              <p className="text-sm font-medium text-galvanized">0{i + 1}</p>
+              <h2 className="mt-2 text-3xl font-semibold [font-stretch:66%]">{service.name}</h2>
+              <p className="mt-3 text-muted">{service.text}</p>
+              <ul className="mt-5 space-y-2 border-t border-hairline pt-5">
+                {service.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="bg-surface py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-5">
+          <h2 className="text-3xl font-semibold [font-stretch:66%] md:text-4xl">Hangi yapılar?</h2>
+          <ul className="mt-8 flex flex-wrap gap-3">
+            {STRUCTURE_KEYS.filter((key) => key !== "diger").map((key) => (
+              <li key={key} className="rounded-full bg-white px-5 py-2.5 font-medium">
+                {STRUCTURE_LABELS[key]}
+              </li>
+            ))}
+          </ul>
+          <Link
+            href={QUOTE_CTA.href}
+            className="mt-10 inline-block rounded-full bg-primer px-8 py-3.5 font-semibold text-white transition-colors hover:bg-primer-dark"
+          >
+            {QUOTE_CTA.label}
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+}
