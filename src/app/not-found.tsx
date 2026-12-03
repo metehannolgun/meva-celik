@@ -3,7 +3,7 @@ import { PageIntro } from "@/components/layout/PageIntro";
 
 export default function NotFound() {
   return (
-    <main>
+    <main id="main">
       <PageIntro title="Sayfa bulunamadı" text="Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir." />
       <div className="mx-auto max-w-7xl px-5 py-16">
         <Link

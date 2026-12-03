@@ -1,53 +1,66 @@
 import Link from "next/link";
+import { Logo } from "@/components/layout/Logo";
 import { company } from "@/content/company";
-import { NAV_ITEMS, SITE_NAME } from "@/content/site";
+import { NAV_ITEMS } from "@/content/site";
+
+const link = "inline-block py-1.5 hover:text-steel";
 
 export function Footer() {
   return (
-    <footer className="mt-auto bg-steel pt-14 pb-28 text-white md:pb-14">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-3">
+    <footer className="mt-auto pt-16 pb-28 text-[15px] text-muted md:pb-14">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <p className="text-2xl font-extrabold [font-stretch:66%]">{SITE_NAME}</p>
-          <p className="mt-3 max-w-xs text-galvanized">
-            Çelik konstrüksiyon tasarım, imalat, montaj ve vinç kiralama. Kocaeli İzmit.
+          <Link href="/" aria-label="Meva Çelik, ana sayfa" className="inline-block text-steel">
+            <Logo />
+          </Link>
+          <p className="mt-4 max-w-xs">
+            Çelik konstrüksiyon tasarım, imalat, montaj ve vinç kiralama.
+            <br />
+            {company.address}
           </p>
         </div>
 
         <nav aria-label="Alt menü">
-          <ul className="space-y-2">
+          <h2 className="mb-2 font-semibold text-steel">Sayfalar</h2>
+          <ul>
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="hover:text-white/70">
+                <Link href={item.href} className={link}>
                   {item.label}
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/kvkk" className="hover:text-white/70">
-                KVKK aydınlatma metni
-              </Link>
-            </li>
           </ul>
         </nav>
 
-        <address className="space-y-2 not-italic text-white/90">
-          <p>
-            <a href={`tel:${company.phone}`} className="hover:text-white/70">
-              {company.phoneDisplay}
-            </a>
-          </p>
-          <p>
-            <a href={`mailto:${company.email}`} className="hover:text-white/70">
-              {company.email}
-            </a>
-          </p>
-          <p>{company.address}</p>
-          <p className="text-galvanized">{company.hours}</p>
-        </address>
+        <div>
+          <h2 className="mb-2 font-semibold text-steel">İletişim</h2>
+          <address className="not-italic">
+            <ul>
+              <li>
+                <a href={`tel:${company.phone}`} className={link}>
+                  {company.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${company.email}`} className={link}>
+                  {company.email}
+                </a>
+              </li>
+              <li className="py-1.5">{company.hours}</li>
+            </ul>
+          </address>
+        </div>
       </div>
-      <p className="mx-auto mt-12 max-w-7xl px-5 text-sm text-galvanized">
-        © {new Date().getFullYear()} {company.name}. Tüm hakları saklıdır.
-      </p>
+
+      <div className="mx-auto mt-12 flex max-w-7xl flex-wrap justify-between gap-3 border-t border-hairline px-5 pt-5 text-sm">
+        <p>
+          © {new Date().getFullYear()} {company.name}. Tüm hakları saklıdır.
+        </p>
+        <Link href="/kvkk" className="inline-block py-1 hover:text-steel">
+          KVKK aydınlatma metni
+        </Link>
+      </div>
     </footer>
   );
 }

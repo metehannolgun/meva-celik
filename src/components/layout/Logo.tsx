@@ -13,7 +13,7 @@ export function LogoMark({ className = "size-[22px]" }: { className?: string }) 
 
 export function Logo() {
   return (
-    <span className="flex items-center gap-2.5 text-[19px] font-black tracking-[0.01em] [font-stretch:118%]">
+    <span className="flex items-center gap-2.5 whitespace-nowrap text-[17px] min-[380px]:text-[19px] font-black tracking-[0.01em] [font-stretch:118%]">
       <LogoMark />
       {SITE_NAME}
     </span>

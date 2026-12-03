@@ -61,9 +61,22 @@ export function Header() {
           <Logo />
         </Link>
 
+        <nav aria-label="Ana menü" className="ml-auto hidden items-center gap-7 text-[15px] font-medium md:flex">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={pathname === item.href || pathname.startsWith(`${item.href}/`) ? "page" : undefined}
+              className="opacity-90 underline-offset-8 hover:underline hover:opacity-100 aria-[current=page]:underline aria-[current=page]:opacity-100"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
         <Link
           href={QUOTE_CTA.href}
-          className={`ml-auto hidden rounded-full px-5 py-[11px] text-[15px] font-semibold md:block ${
+          className={`hidden rounded-full px-5 py-[11px] text-[15px] font-semibold md:block ${
             solid
               ? "bg-primer text-white hover:bg-primer-dark"
               : "bg-white text-steel hover:bg-surface"
@@ -78,7 +91,7 @@ export function Header() {
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls="site-menu"
-          className="ml-auto flex items-center gap-3 p-2 text-[15px] font-medium md:ml-0"
+          className="ml-auto flex min-h-11 items-center gap-3 px-2 text-[15px] font-medium md:hidden"
         >
           Menü
           <span aria-hidden="true">

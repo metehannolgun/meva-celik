@@ -31,7 +31,88 @@ html {
   scrollbar-gutter: stable;
 }
 
+:focus-visible {
+  outline: 3px solid var(--color-primer);
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible {
+  outline-color: #fff;
+}
+
 body {
   background: var(--color-white);
   color: var(--color-steel);
+}
+
+/* Hero scene: a 4:3 box that matches hero.jpg, so the drawn dimension lines stay aligned
+   with the structure at every viewport size (same technique as the approved mockup). */
+.hero-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+@media (max-aspect-ratio: 4 / 3) {
+  .hero-scene {
+    height: 100%;
+    width: auto;
+    transform: translateX(-7%);
+  }
+}
+
+.hero-dims {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+.hero-dims .line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+  animation: dim-draw 1.1s cubic-bezier(0.6, 0, 0.2, 1) 0.4s forwards;
+}
+.hero-dims .line.late {
+  animation-delay: 1.1s;
+}
+.hero-dims text {
+  fill: #fff;
+  stroke: none;
+  font-weight: 600;
+  font-size: 30px;
+  opacity: 0;
+  animation: dim-in 0.5s ease-out 1.3s forwards;
+}
+.hero-dims .mark {
+  fill: #fff;
+  stroke: none;
+  opacity: 0;
+  animation: dim-in 0.4s ease-out 1.2s forwards;
+}
+@keyframes dim-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes dim-in {
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-dims .line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .hero-dims text,
+  .hero-dims .mark {
+    animation: none;
+    opacity: 1;
+  }
 }

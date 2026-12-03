@@ -22,7 +22,13 @@ export function Process() {
         <ol className="mt-12 grid gap-12 md:grid-cols-3 md:gap-8">
           {PROCESS.steps.map((step, index) => (
             <li key={step.name} className="border-t border-steel pt-5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-media bg-surface">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-media bg-surface md:aspect-[4/5]">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-4 left-4 z-10 grid size-10 place-items-center rounded-full bg-white font-bold text-steel"
+                >
+                  {index + 1}
+                </span>
                 {step.visual.kind === "drawing" && <FrameDrawing />}
                 {step.visual.kind === "image" && (
                   <Image
@@ -42,12 +48,7 @@ export function Process() {
                   />
                 )}
               </div>
-              <h3 className="mt-6 flex items-baseline gap-3 text-[28px] leading-none font-bold [font-stretch:66%]">
-                <span aria-hidden="true" className="text-lg text-muted">
-                  {index + 1}
-                </span>
-                {step.name}
-              </h3>
+              <h3 className="mt-6 text-[28px] leading-none font-bold [font-stretch:66%]">{step.name}</h3>
               <p className="mt-3 max-w-[28em] text-[17px] leading-[1.6] text-muted">
                 {step.text}
               </p>

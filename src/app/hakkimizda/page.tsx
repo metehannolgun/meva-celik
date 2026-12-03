@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function HakkimizdaPage() {
   return (
-    <main>
+    <main id="main">
       <PageIntro title="Hakkımızda" text={INTRO_TEXT} />
 
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-2 md:items-center md:py-24">

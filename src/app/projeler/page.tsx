@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ProjelerPage() {
   return (
-    <main>
+    <main id="main">
       <PageIntro title="Projeler" text="Tasarladığımız, ürettiğimiz ve sahada kurduğumuz yapılardan örnekler." />
 
       <section className="mx-auto max-w-7xl px-5 py-16 md:py-24">

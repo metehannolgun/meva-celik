@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }: PageProps<"/projeler/[slug
   ].filter((f) => f !== null);
 
   return (
-    <main>
+    <main id="main">
       <PageIntro title={project.title} text={project.summary} />
 
       <section className="mx-auto max-w-7xl px-5 py-16 md:py-24">
@@ -50,7 +50,7 @@ export default async function ProjectPage({ params }: PageProps<"/projeler/[slug
         <dl className="grid grid-cols-2 gap-6 border-b border-hairline pb-8 md:grid-cols-5">
           {facts.map((f) => (
             <div key={f.label}>
-              <dt className="text-sm text-galvanized">{f.label}</dt>
+              <dt className="text-sm text-muted">{f.label}</dt>
               <dd className="mt-1 text-lg font-medium">{f.value}</dd>
             </div>
           ))}

@@ -32,7 +32,7 @@ export async function submitQuote(
   }
 
   const raw = Object.fromEntries(
-    ["name", "phone", "email", "structureType", "location", "message", "kvkk"].map((key) => [
+    ["name", "phone", "email", "structureType", "area", "location", "message", "kvkk"].map((key) => [
       key,
       String(formData.get(key) ?? ""),
     ]),

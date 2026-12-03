@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 
 export default function HizmetlerPage() {
   return (
-    <main>
+    <main id="main">
       <PageIntro title={SERVICES_PAGE.title} text={SERVICES_PAGE.intro} />
 
       <section className="mx-auto max-w-7xl px-5 py-16 md:py-24">
         <ol className="grid gap-6 md:grid-cols-3">
           {SERVICES_PAGE.services.map((service, i) => (
             <li key={service.name} className="rounded-media border border-hairline p-7">
-              <p className="text-sm font-medium text-galvanized">0{i + 1}</p>
+              <p className="text-sm font-medium text-muted">0{i + 1}</p>
               <h2 className="mt-2 text-3xl font-semibold [font-stretch:66%]">{service.name}</h2>
               <p className="mt-3 text-muted">{service.text}</p>
               <ul className="mt-5 space-y-2 border-t border-hairline pt-5">
@@ -34,7 +34,7 @@ export default function HizmetlerPage() {
       </section>
 
       <section id="vinc-kiralama" className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-16 md:pb-24">
-        <div className="rounded-media bg-steel p-8 text-white md:p-12">
+        <div className="on-dark rounded-media bg-steel p-8 text-white md:p-12">
           <h2 className="text-3xl font-semibold [font-stretch:66%] md:text-5xl">{CRANE_RENTAL.name}</h2>
           <p className="mt-4 max-w-2xl text-white/80">{CRANE_RENTAL.text}</p>
           <div className="mt-8 flex flex-wrap gap-3">

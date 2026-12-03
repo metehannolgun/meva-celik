@@ -29,7 +29,7 @@ const sections = [
 
 export default function KvkkPage() {
   return (
-    <main>
+    <main id="main">
       <PageIntro title="KVKK Aydınlatma Metni" />
       <div className="mx-auto max-w-3xl px-5 py-16 md:py-24">
         {/* TODO(content): replace with the company-approved notice before launch. */}

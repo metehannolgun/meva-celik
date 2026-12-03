@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function IletisimPage() {
   return (
-    <main>
+    <main id="main">
       <PageIntro title="İletişim" text="Projenizi kısaca anlatın, size dönelim. Form bir dakikadan kısa sürer." />
 
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1.4fr_1fr] md:py-24">
@@ -30,19 +30,19 @@ export default function IletisimPage() {
           </h2>
           <address className="space-y-4 not-italic">
             <p>
-              <span className="block text-sm text-galvanized">Telefon</span>
+              <span className="block text-sm text-muted">Telefon</span>
               <a href={`tel:${company.phone}`} className="text-lg font-medium hover:text-primer">
                 {company.phoneDisplay}
               </a>
             </p>
             <p>
-              <span className="block text-sm text-galvanized">Vinç kiralama</span>
+              <span className="block text-sm text-muted">Vinç kiralama</span>
               <a href={`tel:${CRANE_RENTAL.phone}`} className="text-lg font-medium hover:text-primer">
                 {CRANE_RENTAL.phoneDisplay}
               </a>
             </p>
             <p>
-              <span className="block text-sm text-galvanized">WhatsApp</span>
+              <span className="block text-sm text-muted">WhatsApp</span>
               <a
                 href={whatsappHref(company.whatsapp)}
                 target="_blank"
@@ -53,13 +53,13 @@ export default function IletisimPage() {
               </a>
             </p>
             <p>
-              <span className="block text-sm text-galvanized">E-posta</span>
+              <span className="block text-sm text-muted">E-posta</span>
               <a href={`mailto:${company.email}`} className="text-lg font-medium hover:text-primer">
                 {company.email}
               </a>
             </p>
             <p>
-              <span className="block text-sm text-galvanized">Adres</span>
+              <span className="block text-sm text-muted">Adres</span>
               <span className="text-lg">{company.address}</span>
               <a
                 href={company.mapsUrl}
@@ -71,7 +71,7 @@ export default function IletisimPage() {
               </a>
             </p>
             <p>
-              <span className="block text-sm text-galvanized">Çalışma saatleri</span>
+              <span className="block text-sm text-muted">Çalışma saatleri</span>
               <span className="text-lg">{company.hours}</span>
             </p>
           </address>

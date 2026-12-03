@@ -32,6 +32,7 @@ export async function sendQuoteEmail(input: QuoteInput) {
     `Telefon: ${input.phone}`,
     `E-posta: ${input.email || "-"}`,
     `Yapı / hizmet türü: ${STRUCTURE_LABELS[input.structureType]}`,
+    `Yaklaşık alan: ${input.area ? `${input.area} m²` : "-"}`,
     `Konum: ${input.location || "-"}`,
     "",
     input.message || "(mesaj yok)",

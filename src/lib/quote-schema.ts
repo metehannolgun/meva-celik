@@ -14,6 +14,10 @@ export const quoteSchema = z.object({
     .max(200)
     .refine((v) => v === "" || z.email().safeParse(v).success, "Geçerli bir e-posta adresi yazın."),
   structureType: z.enum(STRUCTURE_KEYS, { error: "Lütfen yapı türünü seçin." }),
+  area: z
+    .string()
+    .trim()
+    .refine((v) => v === "" || /^\d{1,7}$/.test(v), "Alanı yalnızca rakamla yazın."),
   location: z.string().trim().max(120, "Konum çok uzun."),
   message: z.string().trim().max(2000, "Mesaj en fazla 2000 karakter olabilir."),
   kvkk: z.literal("on", { error: "Devam etmek için aydınlatma metnini onaylayın." }),
