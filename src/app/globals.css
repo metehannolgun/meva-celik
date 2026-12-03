@@ -127,6 +127,16 @@ body {
     opacity: 1;
   }
 }
+/* Press feedback for every pill-shaped button and link: it steps down a little while pressed. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button)[class*="rounded-full"] {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration: 150ms;
+  }
+  :is(a, button)[class*="rounded-full"]:active {
+    transform: scale(0.97);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-dims .line {
     animation: none;

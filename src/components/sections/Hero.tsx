@@ -14,8 +14,9 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary["hero"] }) {
           src="/images/hero.jpg"
           alt={t.imageAlt}
           fill
-          // Eager + high fetch priority without a <link rel="preload">: the preload picked a different
-          // size than the one the browser used, which logged an "unused preload" warning.
+          // Eager + high fetch priority (LCP image). Next adds a <link rel="preload"> for it; in a 390px
+          // emulated viewport Chrome may log an "unused preload" notice because the preload and the <img>
+          // pick different srcset widths there. It is only a console note, not a user-facing problem.
           loading="eager"
           fetchPriority="high"
           sizes="(max-aspect-ratio: 4/3) 134svh, 100vw"

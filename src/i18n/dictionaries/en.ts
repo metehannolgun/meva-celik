@@ -25,6 +25,7 @@ export const en: Dictionary = {
     quote: "Get a quote",
   },
   mobileBar: { call: "Call", whatsapp: "WhatsApp" },
+  floating: { whatsapp: "Chat on WhatsApp", top: "Back to top" },
   footer: {
     tagline: "Steel construction design, fabrication, erection and crane rental.",
     pages: "Pages",
@@ -36,7 +37,7 @@ export const en: Dictionary = {
   hero: {
     imageAlt: "A three-storey steel frame under erection, with red cross bracing",
     title: "STEEL CONSTRUCTION",
-    text: "Factory buildings, warehouses and multi-storey steel structures. Design, fabrication in our own workshop and on-site erection from one team.",
+    text: "Factory buildings, warehouses and multi-storey steel structures. Design, fabrication in our own workshop in the İzmit Industrial Estate and on-site erection from one team.",
     primaryCta: "Get a quote",
     secondaryCta: "Our references",
     lengthLabel: "L",

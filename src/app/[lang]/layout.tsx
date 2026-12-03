@@ -3,6 +3,7 @@ import { Archivo, Noto_Sans_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { FloatingActions } from "@/components/layout/FloatingActions";
 import { MobileBar } from "@/components/layout/MobileBar";
 import { company } from "@/content/company";
 import { SITE_URL } from "@/lib/contact";
@@ -87,6 +88,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         {children}
         <Footer locale={lang} t={t} />
         <MobileBar locale={lang} t={t.mobileBar} quote={t.nav.quote} />
+        <FloatingActions t={t.floating} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}

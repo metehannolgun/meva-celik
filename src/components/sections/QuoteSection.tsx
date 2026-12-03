@@ -6,7 +6,7 @@ import type { Dictionary } from "@/i18n/types";
 import { whatsappHref } from "@/lib/contact";
 
 const quickLink =
-  "flex items-center justify-between gap-4 rounded-xl bg-white/[0.07] px-5 py-4 font-semibold transition-colors hover:bg-white/[0.12]";
+  "flex items-center justify-between gap-4 rounded-xl bg-white/[0.07] px-5 py-4 font-semibold transition-[background-color,translate] duration-200 hover:-translate-y-0.5 hover:bg-white/[0.12] motion-reduce:hover:translate-y-0";
 
 export function QuoteSection({ locale, t }: { locale: Locale; t: Dictionary }) {
   const q = t.quoteSection;

@@ -25,6 +25,7 @@ export const tr: Dictionary = {
     quote: "Teklif iste",
   },
   mobileBar: { call: "Ara", whatsapp: "WhatsApp" },
+  floating: { whatsapp: "WhatsApp ile yazın", top: "Sayfa başına dön" },
   footer: {
     tagline: "Çelik konstrüksiyon tasarım, imalat, montaj ve vinç kiralama.",
     pages: "Sayfalar",
@@ -36,7 +37,7 @@ export const tr: Dictionary = {
   hero: {
     imageAlt: "Montajı süren üç katlı çelik yapı iskeleti, kırmızı çapraz bağlantılarla",
     title: "ÇELİK KONSTRÜKSİYON",
-    text: "Fabrika binaları, depolar ve çok katlı çelik yapılar. Tasarım, kendi atölyemizde imalat ve sahada montaj tek ekipten.",
+    text: "Fabrika binaları, depolar ve çok katlı çelik yapılar. Tasarım, İzmit Sanayi Sitesi'ndeki kendi atölyemizde imalat ve sahada montaj tek ekipten.",
     primaryCta: "Teklif iste",
     secondaryCta: "Referanslarımız",
     lengthLabel: "L",

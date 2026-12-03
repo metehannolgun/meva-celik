@@ -41,6 +41,8 @@ export interface Dictionary {
     quote: string;
   };
   mobileBar: { call: string; whatsapp: string };
+  /** Accessible names of the floating WhatsApp and back-to-top buttons. */
+  floating: { whatsapp: string; top: string };
   footer: { tagline: string; pages: string; contact: string; rights: string; kvkk: string };
 
   hero: { imageAlt: string; title: string; text: string; primaryCta: string; secondaryCta: string; lengthLabel: string };
