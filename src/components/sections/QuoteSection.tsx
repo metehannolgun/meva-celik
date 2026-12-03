@@ -48,7 +48,7 @@ export function QuoteSection({ locale, t }: { locale: Locale; t: Dictionary }) {
         </div>
 
         <div className="rounded-media bg-white p-[clamp(20px,3vw,32px)] text-steel">
-          <QuoteForm locale={locale} t={t.form} structures={t.services.structures} optional={t.optional} />
+          <QuoteForm locale={locale} t={t.form} structures={t.services.structures} optional={t.optional} call={t.mobileBar.call} />
         </div>
       </div>
     </section>

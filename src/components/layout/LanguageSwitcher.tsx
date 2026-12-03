@@ -83,7 +83,7 @@ export function LanguageSwitcher({ locale, path, label, variant = "bar" }: Langu
         aria-expanded={open}
         aria-controls={listId}
         aria-label={`${label}: ${localeMeta[locale].label}`}
-        className={`flex min-h-10 items-center gap-2.5 rounded-full border border-current/25 text-[14px] font-semibold transition-colors hover:bg-current/10 aria-expanded:bg-current/10 ${
+        className={`flex min-h-11 items-center gap-2.5 rounded-full border border-current/25 text-[14px] font-semibold transition-colors hover:bg-current/10 aria-expanded:bg-current/10 ${
           isPanel ? "w-full justify-between px-4" : "ps-3 pe-2.5"
         }`}
       >

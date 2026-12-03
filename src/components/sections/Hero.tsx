@@ -14,7 +14,10 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary["hero"] }) {
           src="/images/hero.jpg"
           alt={t.imageAlt}
           fill
-          priority
+          // Eager + high fetch priority without a <link rel="preload">: the preload picked a different
+          // size than the one the browser used, which logged an "unused preload" warning.
+          loading="eager"
+          fetchPriority="high"
           sizes="(max-aspect-ratio: 4/3) 134svh, 100vw"
           className="object-cover"
         />

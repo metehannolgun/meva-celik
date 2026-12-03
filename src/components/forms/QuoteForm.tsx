@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
 import { submitQuote, type QuoteFormState } from "@/app/[lang]/iletisim/actions";
+import { company } from "@/content/company";
 import { STRUCTURE_KEYS } from "@/content/services";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
+import { whatsappHref } from "@/lib/contact";
 
 const initialState: QuoteFormState = { status: "idle" };
 
@@ -17,9 +19,11 @@ type QuoteFormProps = {
   t: Dictionary["form"];
   structures: Dictionary["services"]["structures"];
   optional: string;
+  /** Label of the call button shown when sending fails (e.g. "Ara"). */
+  call: string;
 };
 
-export function QuoteForm({ locale, t, structures, optional }: QuoteFormProps) {
+export function QuoteForm({ locale, t, structures, optional, call }: QuoteFormProps) {
   const [state, action, pending] = useActionState(submitQuote, initialState);
   const startedAt = useRef(0);
   const errors = state.status === "error" ? (state.fieldErrors ?? {}) : {};
@@ -60,9 +64,28 @@ export function QuoteForm({ locale, t, structures, optional }: QuoteFormProps) {
   return (
     <form action={formAction} noValidate className="space-y-5">
       {state.status === "error" && (
-        <p role="alert" className="rounded-xl bg-primer/10 px-4 py-3 text-primer-dark">
-          {state.message}
-        </p>
+        <div role="alert" className="rounded-xl bg-primer/10 px-4 py-3 text-primer-dark">
+          <p>{state.message}</p>
+          {state.sendFailed && (
+            // Delivery failed (mail not reachable): do not lose the lead, hand over the direct channels.
+            <p className="mt-3 flex flex-wrap gap-2">
+              <a
+                href={`tel:${company.phone}`}
+                className="rounded-full bg-primer px-5 py-2.5 text-[15px] font-semibold text-white hover:bg-primer-dark"
+              >
+                {call}
+              </a>
+              <a
+                href={whatsappHref(company.whatsapp)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-primer-dark px-5 py-2.5 text-[15px] font-semibold hover:bg-primer/10"
+              >
+                WhatsApp
+              </a>
+            </p>
+          )}
+        </div>
       )}
 
       <fieldset aria-describedby={describedBy("structureType")}>

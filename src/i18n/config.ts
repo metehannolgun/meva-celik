@@ -24,10 +24,14 @@ export function localePath(locale: Locale, href: string): string {
   return href === "/" ? `/${locale}` : `/${locale}${href}`;
 }
 
-/** Split a browser pathname into its locale and the locale-free path (`/en/hizmetler` → en, `/hizmetler`). */
+/**
+ * Split a pathname into its locale and the locale-free path (`/en/hizmetler` → en, `/hizmetler`).
+ * The default language is served from `/tr/...` internally, and `usePathname` can report that
+ * internal path (also during server rendering), so a `/tr` prefix is stripped too.
+ */
 export function splitLocale(pathname: string): { locale: Locale; path: string } {
   const first = pathname.split("/")[1] ?? "";
-  if (hasLocale(first) && first !== defaultLocale) {
+  if (hasLocale(first)) {
     return { locale: first, path: pathname.slice(first.length + 1) || "/" };
   }
   return { locale: defaultLocale, path: pathname };

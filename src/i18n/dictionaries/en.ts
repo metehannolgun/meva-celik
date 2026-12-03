@@ -5,7 +5,7 @@ export const en: Dictionary = {
     siteName: "Meva Çelik",
     title: "Meva Çelik | Steel Construction",
     description:
-      "Steel construction design, fabrication, erection and crane rental in İzmit, Kocaeli. Factory buildings, warehouses, multi-storey steel structures and steel roofs.",
+      "Steel construction design, fabrication, erection and crane rental in İzmit, Kocaeli: factories, warehouses, multi-storey steel structures and roofs.",
     ogAlt: "Steel structure built by Meva Çelik",
   },
   skipLink: "Skip to content",
@@ -77,7 +77,7 @@ export const en: Dictionary = {
     meta: {
       title: "References",
       description:
-        "Steel construction works completed by Meva Çelik: factories, an automation building, a shopping centre and multi-storey structures, with floor area and steel tonnage.",
+        "Steel construction works completed by Meva Çelik: factories, an automation building, a shopping centre and multi-storey structures.",
     },
     title: "References",
     intro: "Completed works from the structures we designed, fabricated and erected on site.",

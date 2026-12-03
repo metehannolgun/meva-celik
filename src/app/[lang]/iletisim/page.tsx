@@ -31,7 +31,7 @@ export default async function IletisimPage({ params }: PageProps<"/[lang]/iletis
           <h2 id="teklif-baslik" className="mb-8 text-3xl font-semibold [font-stretch:66%] md:text-4xl">
             {t.quoteHeading}
           </h2>
-          <QuoteForm locale={lang} t={dict.form} structures={dict.services.structures} optional={dict.optional} />
+          <QuoteForm locale={lang} t={dict.form} structures={dict.services.structures} optional={dict.optional} call={dict.mobileBar.call} />
         </section>
 
         <aside aria-labelledby="iletisim-baslik">

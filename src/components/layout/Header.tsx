@@ -63,12 +63,12 @@ export function Header({ locale, t }: HeaderProps) {
           : "bg-transparent text-white"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-5 md:h-[76px]">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-5 lg:h-[76px]">
         <Link href={localePath(locale, "/")} aria-label={t.home}>
           <Logo />
         </Link>
 
-        <nav aria-label={t.main} className="ms-auto hidden items-center gap-7 text-[15px] font-medium md:flex">
+        <nav aria-label={t.main} className="ms-auto hidden items-center gap-7 text-[15px] font-medium whitespace-nowrap lg:flex">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.href}
@@ -81,13 +81,13 @@ export function Header({ locale, t }: HeaderProps) {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <LanguageSwitcher locale={locale} path={path} label={t.language} />
         </div>
 
         <Link
           href={localePath(locale, QUOTE_HREF)}
-          className={`hidden rounded-full px-5 py-[11px] text-[15px] font-semibold md:block ${
+          className={`hidden rounded-full px-5 py-[11px] text-[15px] font-semibold whitespace-nowrap lg:block ${
             solid
               ? "bg-primer text-white hover:bg-primer-dark"
               : "bg-white text-steel hover:bg-surface"
@@ -102,7 +102,7 @@ export function Header({ locale, t }: HeaderProps) {
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls="site-menu"
-          className="ms-auto flex min-h-11 items-center gap-3 px-2 text-[15px] font-medium md:hidden"
+          className="ms-auto flex min-h-11 items-center gap-3 px-2 text-[15px] font-medium lg:hidden"
         >
           {t.menu}
           <span aria-hidden="true">

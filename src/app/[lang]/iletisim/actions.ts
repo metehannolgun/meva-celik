@@ -12,6 +12,8 @@ export type QuoteFormState =
   | {
       status: "error";
       message: string;
+      /** The request was valid but could not be delivered: the form offers phone/WhatsApp instead. */
+      sendFailed?: boolean;
       fieldErrors?: Record<string, string[] | undefined>;
       /** Echoed back so the form keeps what the user typed (React resets uncontrolled fields). */
       values?: Record<string, string>;
@@ -59,7 +61,7 @@ export async function submitQuote(
     await sendQuoteEmail(parsed.data, locale);
   } catch (error) {
     console.error("Quote email failed", error instanceof EmailNotConfiguredError ? error.message : error);
-    return { status: "error", message: t.sendFail, values: raw };
+    return { status: "error", message: t.sendFail, sendFailed: true, values: raw };
   }
 
   return { status: "success" };
