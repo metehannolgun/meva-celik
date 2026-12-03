@@ -24,10 +24,13 @@ export function Process({ t }: { t: Dictionary["process"] }) {
           {t.steps.map((step, index) => {
             const visual = PROCESS_VISUALS[index];
             return (
-              <li
-                key={step.name}
-                className={`border-t border-steel pt-5 ${visual.kind === "drawing" ? "fd-host" : ""}`}
-              >
+              <li key={step.name} className="fd-host relative border-t border-steel pt-5">
+                {/* Red line over the step's top rule: fills as the step scrolls in, one step after another (`.step-line`). */}
+                <span
+                  aria-hidden="true"
+                  className="step-line pointer-events-none absolute start-0 top-[-1px] h-[3px] w-full bg-primer"
+                  style={{ "--i": index } as React.CSSProperties}
+                />
                 <div className="relative aspect-[4/3] overflow-hidden rounded-media bg-surface md:aspect-[4/5]">
                   <span
                     aria-hidden="true"

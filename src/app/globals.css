@@ -160,6 +160,17 @@ body {
     .fd-6 { animation-range: cover 25% cover 32%; }
     .fd-7 { animation-range: cover 29% cover 34%; }
 
+    /* The process steps share that timeline (`fd-host` is on every step); each step's top line fills in turn. */
+    .step-line {
+      transform-origin: left;
+      animation: ref-bar linear both;
+      animation-timeline: --fd;
+      animation-range: cover calc(8% + var(--i) * 3%) cover calc(20% + var(--i) * 3%);
+    }
+    html[dir="rtl"] .step-line {
+      transform-origin: right;
+    }
+
     /* 2. Reference rows: the line under a row grows to its share of the largest floor area. */
     .ref-bar {
       transform-origin: left;
