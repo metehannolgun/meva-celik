@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo, LogoMark } from "./Logo";
 import { NAV_ITEMS, QUOTE_HREF } from "@/content/site";
-import { localeMeta, localePath, locales, splitLocale, type Locale } from "@/i18n/config";
+import { localePath, splitLocale, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
 
 type HeaderProps = { locale: Locale; t: Dictionary["nav"] };
@@ -54,25 +55,6 @@ export function Header({ locale, t }: HeaderProps) {
   };
   const closeMenu = () => dialogRef.current?.close();
 
-  const languageSwitcher = (className: string) => (
-    <ul aria-label={t.language} className={`flex items-center gap-1 ${className}`}>
-      {locales.map((code) => (
-        <li key={code}>
-          <Link
-            href={localePath(code, path)}
-            lang={code}
-            hrefLang={code}
-            aria-label={localeMeta[code].label}
-            aria-current={code === locale ? "true" : undefined}
-            className="grid min-h-9 min-w-9 place-items-center rounded-full px-2 text-[13px] font-semibold uppercase opacity-80 hover:opacity-100 aria-[current=true]:bg-current/15 aria-[current=true]:opacity-100"
-          >
-            {code}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-200 motion-reduce:transition-none ${
@@ -99,7 +81,9 @@ export function Header({ locale, t }: HeaderProps) {
           ))}
         </nav>
 
-        {languageSwitcher("hidden md:flex")}
+        <div className="hidden md:block">
+          <LanguageSwitcher locale={locale} path={path} label={t.language} />
+        </div>
 
         <Link
           href={localePath(locale, QUOTE_HREF)}
@@ -159,7 +143,10 @@ export function Header({ locale, t }: HeaderProps) {
             ))}
           </ul>
 
-          {languageSwitcher("mt-6")}
+          {/* pe-12 keeps the control clear of the vertical tag on the panel edge. */}
+          <div className="mt-6 pe-12">
+            <LanguageSwitcher locale={locale} path={path} label={t.language} variant="panel" />
+          </div>
 
           <Link
             href={localePath(locale, QUOTE_HREF)}
