@@ -8,22 +8,26 @@ export function Facility({ locale, t }: { locale: Locale; t: Dictionary["facilit
     <section
       id="tesis"
       aria-labelledby="tesis-baslik"
-      className="py-[clamp(80px,10vw,130px)]"
+      className="wipe-host py-[clamp(80px,10vw,130px)]"
     >
       <div className="mx-auto max-w-7xl px-5">
-        <div className="on-dark relative aspect-[4/5] overflow-hidden rounded-media text-white md:aspect-auto md:h-[clamp(380px,38vw,540px)]">
-          <Image
-            src="/images/imalat.jpg"
-            alt={t.imageAlt}
-            fill
-            sizes="(min-width: 1280px) 1216px, 100vw"
-            className="object-cover"
-          />
-          {/* The text sits on the start side, so the dark side of the gradient follows the reading direction. */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(0deg,rgba(15,17,20,0.9),rgba(15,17,20,0.1)_70%)] md:bg-[linear-gradient(90deg,rgba(15,17,20,0.85),rgba(15,17,20,0.2)_65%)] md:rtl:bg-[linear-gradient(270deg,rgba(15,17,20,0.85),rgba(15,17,20,0.2)_65%)]"
-          />
+        <div className="on-dark relative aspect-[4/5] overflow-hidden rounded-media bg-steel text-white md:aspect-auto md:h-[clamp(380px,38vw,540px)]">
+          {/* The photo is wiped in from the start side as the section scrolls into view (`.wipe` in globals.css);
+              the steel background shows until then, so the white text is always readable. */}
+          <div className="wipe absolute inset-0">
+            <Image
+              src="/images/imalat.jpg"
+              alt={t.imageAlt}
+              fill
+              sizes="(min-width: 1280px) 1216px, 100vw"
+              className="object-cover"
+            />
+            {/* The text sits on the start side, so the dark side of the gradient follows the reading direction. */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[linear-gradient(0deg,rgba(15,17,20,0.9),rgba(15,17,20,0.1)_70%)] md:bg-[linear-gradient(90deg,rgba(15,17,20,0.85),rgba(15,17,20,0.2)_65%)] md:rtl:bg-[linear-gradient(270deg,rgba(15,17,20,0.85),rgba(15,17,20,0.2)_65%)]"
+            />
+          </div>
           <div className="absolute bottom-[clamp(24px,4vw,56px)] start-[clamp(24px,4vw,56px)] max-w-[30em] pe-6">
             <h2
               id="tesis-baslik"

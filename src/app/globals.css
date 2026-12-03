@@ -127,6 +127,110 @@ body {
     opacity: 1;
   }
 }
+/*
+  Scroll-driven animations (progressive enhancement). Only browsers that support `animation-timeline`
+  and visitors who have not asked for reduced motion get them; everyone else sees the finished state.
+  The animated state is never the default, so nothing can stay hidden.
+*/
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /*
+      A view timeline is relative to the nearest scroll container, and `overflow: hidden` counts as one,
+      so each timeline is declared on a host element that has no overflow (`fd-host`, `wipe-host`)
+      and the animated parts below it refer to it by name.
+    */
+    /* 1. Portal-frame drawing: parts draw in build order while the card moves through the viewport. */
+    .fd-host {
+      view-timeline: --fd block;
+    }
+    .fd-draw {
+      stroke-dasharray: 1;
+      animation: fd-draw linear both;
+      animation-timeline: --fd;
+    }
+    .fd-fade {
+      animation: fd-fade linear both;
+      animation-timeline: --fd;
+    }
+    .fd-1 { animation-range: cover 2% cover 10%; }
+    .fd-2 { animation-range: cover 7% cover 16%; }
+    .fd-3 { animation-range: cover 12% cover 22%; }
+    .fd-4 { animation-range: cover 18% cover 25%; }
+    .fd-5 { animation-range: cover 21% cover 29%; }
+    .fd-6 { animation-range: cover 25% cover 32%; }
+    .fd-7 { animation-range: cover 29% cover 34%; }
+
+    /* 2. Reference rows: the line under a row grows to its share of the largest floor area. */
+    .ref-bar {
+      transform-origin: left;
+      animation: ref-bar linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 30%;
+    }
+    html[dir="rtl"] .ref-bar {
+      transform-origin: right;
+    }
+
+    /* 3. Workshop photo: wiped in from the start side. */
+    .wipe-host {
+      view-timeline: --wipe block;
+    }
+    .wipe {
+      animation: wipe-ltr linear both;
+      animation-timeline: --wipe;
+      animation-range: cover 8% cover 38%;
+    }
+    html[dir="rtl"] .wipe {
+      animation-name: wipe-rtl;
+    }
+  }
+}
+@keyframes fd-draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@keyframes fd-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ref-bar {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes wipe-ltr {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes wipe-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
 /* Press feedback for every pill-shaped button and link: it steps down a little while pressed. */
 @media (prefers-reduced-motion: no-preference) {
   :is(a, button)[class*="rounded-full"] {
