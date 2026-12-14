@@ -1,12 +1,21 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { lang as getLang } from "next/root-params";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { defaultLocale, hasLocale, localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 
-export default async function NotFound() {
+async function currentLocale() {
   const current = await getLang();
-  const locale = current && hasLocale(current) ? current : defaultLocale;
+  return current && hasLocale(current) ? current : defaultLocale;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getDictionary(await currentLocale())).notFound.title };
+}
+
+export default async function NotFound() {
+  const locale = await currentLocale();
   const t = (await getDictionary(locale)).notFound;
 
   return (

@@ -216,23 +216,42 @@ export const tr: Dictionary = {
   kvkk: {
     meta: { title: "KVKK Aydınlatma Metni" },
     title: "KVKK Aydınlatma Metni",
-    draftNote: "Bu metin taslaktır ve yayına almadan önce şirket tarafından onaylanmalıdır.",
     sections: [
       {
         title: "Veri sorumlusu",
-        text: "Kişisel verileriniz, veri sorumlusu sıfatıyla {name} tarafından 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında işlenir.",
+        text: "6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında kişisel verileriniz, veri sorumlusu sıfatıyla {name} tarafından işlenir. Adres: {address}. Telefon: {phone}. E-posta: {email}.",
       },
       {
-        title: "İşlenen veriler ve amaç",
-        text: "Teklif formunda paylaştığınız ad soyad, telefon, e-posta, proje konumu ve mesaj bilgileri; yalnızca talebinizi değerlendirmek ve sizinle iletişime geçmek amacıyla işlenir.",
+        title: "İşlenen kişisel veriler",
+        text: "Teklif formunda paylaştığınız ad soyad, telefon numarası, e-posta adresi (isteğe bağlı), yapı türü, yaklaşık alan, proje konumu ve mesajınızdaki bilgiler. Siteyi ziyaret ettiğinizde, güvenlik amacıyla IP adresi ve tarayıcı bilgisi gibi standart sunucu kayıtları barındırma hizmeti sağlayıcısı tarafından tutulabilir.",
       },
       {
-        title: "Saklama",
-        text: "Form bilgileri bir veritabanında saklanmaz; e-posta ile şirketimize iletilir ve talep süreci için gerekli süre boyunca şirket e-posta hesabında tutulur.",
+        title: "İşleme amacı ve hukuki sebep",
+        text: "Verileriniz; teklif talebinizi değerlendirmek, sizinle iletişime geçmek ve teklif hazırlamak amacıyla işlenir. Hukuki sebep, KVKK m.5/2-c (bir sözleşmenin kurulması için gerekli olması) ve m.5/2-f (veri sorumlusunun meşru menfaati) hükümleridir. Formdaki onay kutusu, bu metni okuduğunuzu teyit eder.",
+      },
+      {
+        title: "Toplama yöntemi",
+        text: "Verileriniz, internet sitesindeki teklif formu aracılığıyla elektronik ortamda toplanır.",
+      },
+      {
+        title: "Aktarım",
+        text: "Form bilgileri e-posta ile şirketimize iletilir; bu iletim için e-posta ve barındırma hizmeti sağlayıcılarının altyapısı kullanılır. Hizmet sağlayıcıların sunucuları yurt dışında bulunabilir; bu durumda aktarım KVKK m.9 hükümlerine uygun yapılır. Verileriniz bunun dışında, yasal bir zorunluluk olmadıkça üçüncü kişilerle paylaşılmaz.",
+      },
+      {
+        title: "Harita",
+        text: "Ana sayfadaki ve iletişim sayfasındaki harita Google Maps tarafından sunulur. Harita yüklenirken IP adresiniz ve tarayıcı bilgileriniz Google’a iletilir; bu işlemde Google’ın gizlilik politikası geçerlidir.",
+      },
+      {
+        title: "Saklama süresi",
+        text: "Form bilgileri bir veritabanında saklanmaz; e-posta ile şirketimize iletilir ve talep süreci için gerekli süre boyunca şirket e-posta hesabında tutulur, ardından silinir. Sitemiz analitik veya reklam amaçlı çerez kullanmaz.",
       },
       {
         title: "Haklarınız",
-        text: "KVKK’nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, düzeltilmesini veya silinmesini isteme ve itiraz etme haklarına sahipsiniz. Başvurularınızı bu sayfadaki iletişim kanalları üzerinden iletebilirsiniz.",
+        text: "KVKK m.11 uyarınca; verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işleme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini isteme, KVKK m.7 çerçevesinde silinmesini veya yok edilmesini isteme, bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz sonucu aleyhinize bir sonuç doğmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz.",
+      },
+      {
+        title: "Başvuru",
+        text: "Taleplerinizi yazılı olarak yukarıdaki adrese veya {email} adresine iletebilirsiniz. Başvurunuz, talebin niteliğine göre en geç otuz gün içinde sonuçlandırılır. Yanıtı yetersiz bulursanız Kişisel Verileri Koruma Kurulu’na şikâyet hakkınız saklıdır.",
       },
     ],
   },

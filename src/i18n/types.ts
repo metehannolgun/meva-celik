@@ -151,7 +151,6 @@ export interface Dictionary {
   kvkk: {
     meta: { title: string };
     title: string;
-    draftNote: string;
     sections: { title: string; text: string }[];
   };
 

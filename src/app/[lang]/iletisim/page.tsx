@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { QuoteForm } from "@/components/forms/QuoteForm";
 import { PageIntro } from "@/components/layout/PageIntro";
+import { ShopMap } from "@/components/ui/ShopMap";
 import { company } from "@/content/company";
 import { CRANE_RENTAL } from "@/content/services";
 import { hasLocale } from "@/i18n/config";
@@ -89,13 +90,7 @@ export default async function IletisimPage({ params }: PageProps<"/[lang]/iletis
       </div>
 
       <div className="mx-auto max-w-7xl px-5 pb-16 md:pb-24">
-        <iframe
-          title={t.mapTitle}
-          src={`https://www.google.com/maps?q=${company.geo.lat},${company.geo.lng}&z=17&output=embed&hl=${lang}`}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          className="h-80 w-full rounded-[20px] border-0 md:h-[28rem]"
-        />
+        <ShopMap locale={lang} title={t.mapTitle} className="h-80 rounded-[20px] md:h-[28rem]" />
       </div>
     </main>
   );

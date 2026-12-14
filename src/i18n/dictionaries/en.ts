@@ -214,25 +214,44 @@ export const en: Dictionary = {
   },
 
   kvkk: {
-    meta: { title: "Privacy notice (KVKK)" },
-    title: "Privacy notice (KVKK)",
-    draftNote: "This text is a draft and must be approved by the company before it goes live.",
+    meta: { title: "Privacy Notice (KVKK)" },
+    title: "Privacy Notice (KVKK)",
     sections: [
       {
         title: "Data controller",
-        text: "Your personal data is processed by {name} as the data controller under Turkish Personal Data Protection Law No. 6698 (KVKK).",
+        text: "Under Turkish Law No. 6698 on the Protection of Personal Data (“KVKK”), your personal data is processed by {name} as the data controller. Address: {address}. Phone: {phone}. Email: {email}.",
       },
       {
-        title: "Data processed and purpose",
-        text: "The name, phone number, email, project location and message you share in the quote form are processed only to assess your request and to contact you.",
+        title: "Data we process",
+        text: "The name, phone number, email address (optional), structure type, approximate area, project location and message you submit in the quote form. When you visit the site, the hosting provider may keep standard server logs, such as your IP address and browser details, for security.",
+      },
+      {
+        title: "Purpose and legal basis",
+        text: "Your data is processed to assess your quote request, contact you and prepare a quote. The legal basis is KVKK Art. 5/2-c (necessary for entering into a contract) and Art. 5/2-f (the controller’s legitimate interest). The checkbox in the form confirms that you have read this notice.",
+      },
+      {
+        title: "How we collect it",
+        text: "Your data is collected electronically through the quote form on this website.",
+      },
+      {
+        title: "Transfers",
+        text: "The form details are sent to our company by email, using the infrastructure of email and hosting providers. These providers’ servers may be located abroad; in that case the transfer follows KVKK Art. 9. Otherwise your data is not shared with third parties unless the law requires it.",
+      },
+      {
+        title: "Map",
+        text: "The map on the home and contact pages is provided by Google Maps. When it loads, your IP address and browser details are sent to Google, whose privacy policy applies.",
       },
       {
         title: "Retention",
-        text: "Form data is not stored in a database. It is sent to our company by email and kept in the company mailbox for as long as the request needs.",
+        text: "Form details are not stored in a database. They are emailed to our company and kept in the company mailbox for as long as the request needs, then deleted. This site does not use analytics or advertising cookies.",
       },
       {
         title: "Your rights",
-        text: "Under Article 11 of the KVKK you may ask whether your data is processed, request its correction or deletion, and object to its processing. You can send your requests through the contact channels on this site.",
+        text: "Under KVKK Art. 11 you may learn whether your data is processed; request information about it; learn its purpose and whether it is used accordingly; know the third parties it is transferred to; request correction of incomplete or inaccurate data; request deletion or destruction under KVKK Art. 7; ask that these actions be notified to the third parties the data was transferred to; object to a result against you that arises solely from automated analysis; and claim compensation if you suffer harm from unlawful processing.",
+      },
+      {
+        title: "How to apply",
+        text: "Send your request in writing to the address above or to {email}. We answer within thirty days at most, depending on the request. If you find the answer insufficient, you may complain to the Turkish Personal Data Protection Board.",
       },
     ],
   },
