@@ -87,6 +87,16 @@ export default async function IletisimPage({ params }: PageProps<"/[lang]/iletis
           </address>
         </aside>
       </div>
+
+      <div className="mx-auto max-w-7xl px-5 pb-16 md:pb-24">
+        <iframe
+          title={t.mapTitle}
+          src={`https://www.google.com/maps?q=${company.geo.lat},${company.geo.lng}&z=17&output=embed&hl=${lang}`}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="h-80 w-full rounded-[20px] border-0 md:h-[28rem]"
+        />
+      </div>
     </main>
   );
 }

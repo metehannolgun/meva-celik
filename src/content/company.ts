@@ -1,7 +1,8 @@
 import type { Company } from "./types";
 
 // phone, whatsapp and email are confirmed by the company.
-// address and mapsUrl are still placeholders (hence isPlaceholder: true).
+// mapsUrl and geo are the real shop location (given by the developer, 2026-12-14).
+// address is still a placeholder (hence isPlaceholder: true).
 // Working hours are wording, so they live in the dictionaries (`hours`) — also unconfirmed.
 export const company: Company = {
   name: "Meva Çelik",
@@ -10,6 +11,7 @@ export const company: Company = {
   whatsapp: "905326082695",
   email: "mevacelikyapi@gmail.com",
   address: "Kocaeli",
-  mapsUrl: "https://maps.google.com/?q=Kocaeli",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=40.7448044,29.9537506",
+  geo: { lat: 40.7448044, lng: 29.9537506 },
   isPlaceholder: true,
 }

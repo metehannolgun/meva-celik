@@ -179,6 +179,7 @@ export const en: Dictionary = {
     email: "Email",
     address: "Address",
     openMap: "Open in maps",
+    mapTitle: "Meva Çelik location",
     hoursLabel: "Working hours",
   },
 

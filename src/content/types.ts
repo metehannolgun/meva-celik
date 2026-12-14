@@ -24,5 +24,6 @@ export interface Company {
   email: string;
   address: string;
   mapsUrl: string;
+  geo: { lat: number; lng: number };
   isPlaceholder: boolean;
 }

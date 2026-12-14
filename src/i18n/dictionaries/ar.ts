@@ -182,6 +182,7 @@ export const ar: Dictionary = {
     email: "البريد الإلكتروني",
     address: "العنوان",
     openMap: "افتح في الخريطة",
+    mapTitle: "موقع ميفا تشيليك",
     hoursLabel: "ساعات العمل",
   },
 

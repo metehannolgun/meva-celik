@@ -114,6 +114,7 @@ export interface Dictionary {
     email: string;
     address: string;
     openMap: string;
+    mapTitle: string;
     hoursLabel: string;
   };
 

@@ -57,10 +57,12 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 // Only confirmed facts: phone/email are real; the street address is still a placeholder, so only the locality is exposed.
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "LocalBusiness",
   name: company.name,
   url: SITE_URL,
   areaServed: "Marmara",
+  geo: { "@type": "GeoCoordinates", latitude: company.geo.lat, longitude: company.geo.lng },
+  hasMap: company.mapsUrl,
   address: { "@type": "PostalAddress", addressLocality: "İzmit", addressRegion: "Kocaeli", addressCountry: "TR" },
   telephone: company.phone,
   email: company.email,

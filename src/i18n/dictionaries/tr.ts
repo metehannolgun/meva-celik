@@ -179,6 +179,7 @@ export const tr: Dictionary = {
     email: "E-posta",
     address: "Adres",
     openMap: "Haritada aç",
+    mapTitle: "Meva Çelik konumu",
     hoursLabel: "Çalışma saatleri",
   },
 
