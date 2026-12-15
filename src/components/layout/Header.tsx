@@ -65,7 +65,7 @@ export function Header({ locale, t }: HeaderProps) {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-5 lg:h-[76px]">
         <Link href={localePath(locale, "/")} aria-label={t.home}>
-          <Logo />
+          <Logo mono={!solid} />
         </Link>
 
         <nav aria-label={t.main} className="ms-auto hidden items-center gap-7 text-[15px] font-medium whitespace-nowrap lg:flex">
@@ -162,7 +162,7 @@ export function Header({ locale, t }: HeaderProps) {
           aria-hidden="true"
           className="absolute top-1/2 end-0 flex -translate-y-1/2 flex-col items-center gap-5 rounded-s-xl bg-white px-3 py-5"
         >
-          <LogoMark className="size-5" />
+          <LogoMark className="h-6 w-auto" />
           <span className="rotate-180 text-xs font-medium tracking-wide [writing-mode:vertical-rl]">
             {t.tag}
           </span>

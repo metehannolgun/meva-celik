@@ -25,7 +25,7 @@ export default async function IletisimPage({ params }: PageProps<"/[lang]/iletis
 
   return (
     <main id="main">
-      <PageIntro title={t.title} text={t.intro} />
+      <PageIntro title={t.title} text={t.intro} crumb={{ locale: lang, path: "/iletisim" }} />
 
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1.4fr_1fr] md:py-24">
         <section id="teklif" aria-labelledby="teklif-baslik" className="scroll-mt-24">

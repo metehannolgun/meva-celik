@@ -1,21 +1,20 @@
+import Image from "next/image";
 import { SITE_NAME } from "@/content/site";
 
-// PLACEHOLDER: replace the body with the real logo when the SVG arrives.
-// Keep the component name and props so Header does not need to change.
-export function LogoMark({ className = "size-[22px]" }: { className?: string }) {
-  return (
-    <i
-      aria-hidden="true"
-      className={`block bg-current [clip-path:polygon(0_0,100%_0,100%_22%,61%_22%,61%_78%,100%_78%,100%_100%,0_100%,0_78%,39%_78%,39%_22%,0_22%)] ${className}`}
-    />
-  );
+export function LogoMark({ className = "h-6 w-auto" }: { className?: string }) {
+  return <Image src="/images/logo-mark.png" alt="" width={261} height={221} className={className} />;
 }
 
-export function Logo() {
+// The raster logo is dark chrome: `mono` turns it into a white silhouette for use over the dark hero photo.
+export function Logo({ mono = false }: { mono?: boolean }) {
   return (
-    <span className="flex items-center gap-2.5 whitespace-nowrap text-[17px] min-[380px]:text-[19px] font-black tracking-[0.01em] [font-stretch:118%]">
-      <LogoMark />
-      {SITE_NAME}
-    </span>
+    <Image
+      src="/images/logo.png"
+      alt={SITE_NAME}
+      width={1440}
+      height={398}
+      priority
+      className={`h-9 w-auto lg:h-11 ${mono ? "brightness-0 invert" : ""}`}
+    />
   );
 }

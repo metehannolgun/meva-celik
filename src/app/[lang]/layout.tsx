@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, Noto_Sans_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
@@ -48,24 +48,41 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       siteName: t.meta.siteName,
       title: t.meta.title,
       description: t.meta.description,
-      images: [{ url: "/images/hero.jpg", alt: t.meta.ogAlt }],
+      images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: t.meta.ogAlt }],
     },
     twitter: { card: "summary_large_image" },
   };
 }
 
+export const viewport: Viewport = { themeColor: "#1b1f23" };
+
 // Only confirmed facts: phone, email, street address and coordinates are real.
-const organizationJsonLd = {
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: company.name,
-  url: SITE_URL,
-  areaServed: "Marmara",
-  geo: { "@type": "GeoCoordinates", latitude: company.geo.lat, longitude: company.geo.lng },
-  hasMap: company.mapsUrl,
-  address: { "@type": "PostalAddress", streetAddress: company.address, addressLocality: "İzmit", addressRegion: "Kocaeli", addressCountry: "TR" },
-  telephone: company.phone,
-  email: company.email,
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": `${SITE_URL}/#business`,
+      name: company.name,
+      url: SITE_URL,
+      logo: `${SITE_URL}/images/logo.png`,
+      image: `${SITE_URL}/images/og.jpg`,
+      areaServed: "Marmara",
+      geo: { "@type": "GeoCoordinates", latitude: company.geo.lat, longitude: company.geo.lng },
+      hasMap: company.mapsUrl,
+      address: { "@type": "PostalAddress", streetAddress: company.address, addressLocality: "İzmit", addressRegion: "Kocaeli", addressCountry: "TR" },
+      telephone: company.phone,
+      email: company.email,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: company.name,
+      inLanguage: [...locales],
+      publisher: { "@id": `${SITE_URL}/#business` },
+    },
+  ],
 };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
@@ -93,7 +110,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <FloatingActions t={t.floating} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
         />
       </body>
     </html>

@@ -23,7 +23,7 @@ export default async function HizmetlerPage({ params }: PageProps<"/[lang]/hizme
 
   return (
     <main id="main">
-      <PageIntro title={t.title} text={t.intro} />
+      <PageIntro title={t.title} text={t.intro} crumb={{ locale: lang, path: "/hizmetler" }} />
 
       <section className="mx-auto max-w-7xl px-5 py-16 md:py-24">
         <ol className="grid gap-6 md:grid-cols-3">

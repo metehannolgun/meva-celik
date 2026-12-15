@@ -1,5 +1,6 @@
 "use server";
 
+import { headers } from "next/headers";
 import { z } from "zod";
 import { defaultLocale, hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -21,6 +22,20 @@ export type QuoteFormState =
 
 const MIN_FILL_MS = 3000;
 const MAX_FILL_MS = 1000 * 60 * 60 * 6;
+
+// shortcut: in-memory per-instance limit, resets on restart and is not shared across instances; use a shared store (Redis/Upstash) if the site runs on several servers.
+const RATE_WINDOW_MS = 1000 * 60 * 10;
+const RATE_MAX = 5;
+const hits = new Map<string, number[]>();
+
+function rateLimited(ip: string) {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) for (const [key, times] of hits) if (now - times[times.length - 1] > RATE_WINDOW_MS) hits.delete(key);
+  return recent.length > RATE_MAX;
+}
 
 export async function submitQuote(
   _prev: QuoteFormState,
@@ -55,6 +70,11 @@ export async function submitQuote(
       fieldErrors: z.flattenError(parsed.error).fieldErrors,
       values: raw,
     };
+  }
+
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  if (rateLimited(ip)) {
+    return { status: "error", message: t.sendFail, sendFailed: true, values: raw };
   }
 
   try {

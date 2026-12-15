@@ -24,7 +24,7 @@ export default async function KvkkPage({ params }: PageProps<"/[lang]/kvkk">) {
 
   return (
     <main id="main">
-      <PageIntro title={t.title} />
+      <PageIntro title={t.title} crumb={{ locale: lang, path: "/kvkk" }} />
       <div className="mx-auto max-w-3xl px-5 py-16 md:py-24">
         <div className="space-y-8">
           {t.sections.map((s) => (

@@ -24,7 +24,7 @@ export default async function ReferanslarPage({ params }: PageProps<"/[lang]/ref
 
   return (
     <main id="main">
-      <PageIntro title={t.title} text={t.intro} />
+      <PageIntro title={t.title} text={t.intro} crumb={{ locale: lang, path: "/referanslar" }} />
 
       <section className="mx-auto max-w-7xl px-5 py-16 md:py-24">
         <ReferenceList locale={lang} t={t} items={references} />

@@ -23,7 +23,7 @@ export default async function HakkimizdaPage({ params }: PageProps<"/[lang]/hakk
 
   return (
     <main id="main">
-      <PageIntro title={t.meta.title} text={dict.intro.text} />
+      <PageIntro title={t.meta.title} text={dict.intro.text} crumb={{ locale: lang, path: "/hakkimizda" }} />
 
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-2 md:items-center md:py-24">
         <Image
