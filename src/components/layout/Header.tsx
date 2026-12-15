@@ -64,7 +64,17 @@ export function Header({ locale, t }: HeaderProps) {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-5 lg:h-[76px]">
-        <Link href={localePath(locale, "/")} aria-label={t.home}>
+        <Link
+          href={localePath(locale, "/")}
+          aria-label={t.home}
+          onClick={(event) => {
+            // Already on the home page: Next does not scroll for a same-URL link, so go to the top by hand.
+            if (path === "/") {
+              event.preventDefault();
+              window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+            }
+          }}
+        >
           <Logo mono={!solid} />
         </Link>
 
